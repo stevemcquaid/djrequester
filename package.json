@@ -4,21 +4,21 @@
   "description": "DJ Requester",
   "main": "app.js",
   "scripts": {
-    "start": "nodemon app.js",
-    "test": "gulp test"
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "author": "Stephen McQuaid & Umang Patel",
   "license": "BSD-2-Clause",
   "devDependencies": {
-    "bower": "~1.7.1"
+    "nodemon": "^3.1.10"
   },
   "dependencies": {
-    "body-parser": "~1.14.2",
-    "ejs": "^2.3.4",
-    "express": "~4.13.3",
-    "mongoose": "~4.3.3",
-    "morgan": "~1.6.1",
-    "nodemon": "~1.8.1",
-    "path": "~0.12.7"
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.1"
   }
 }
