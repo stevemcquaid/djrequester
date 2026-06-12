@@ -1,40 +1,38 @@
-// Call the packages we need
-var express         = require('express'),
-    bodyParser      = require('body-parser'),
-    path            = require('path'),
-    mongoose        = require('mongoose'),
-    morgan          = require('morgan');
+const express = require('express');
+const helmet = require('helmet');
+const morgan = require('morgan');
+const path = require('node:path');
 
 // Initialize Express
-var app = express();
-var port = process.env.port || 8080;
-
-// Connect to database
-// mongoose.connect(process.env.MONGOLAB_URI);
+const app = express();
+const port = process.env.PORT || 8080;
 
 // Set views path and use EJS as templating engine
 app.set('views', path.join(__dirname, 'app/views'));
 app.set('view engine', 'ejs');
 
-// Configure app to use bodyParser
-// This will let us get data from POST requests
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.json());
+// Security headers
+app.use(helmet());
+
+// Body parsing (built into Express since 4.16)
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 // Use morgan to log requests
 app.use(morgan('dev'));
 
 // Setup router
-var router = express.Router();
+const router = express.Router();
 
 // Define routes
-router.route('/')
-  .get(function(req, res) {
-    res.render('pages/index');
-  });
+router.get('/', (req, res) => {
+  res.render('pages/index');
+});
 
 // Register routes
 app.use('/', router);
 
 // Start server
-app.listen(port);
+app.listen(port, () => {
+  console.log(`DJ Requester listening on port ${port}`);
+});
